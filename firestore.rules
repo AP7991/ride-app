@@ -1,0 +1,93 @@
+rules_version = '2';
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(me()))
+        && get(/databases/$(database)/documents/users/$(me())).data.role == 'admin';
+    }
+    function isApprovedDriver() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/drivers/$(me()))
+        && get(/databases/$(database)/documents/drivers/$(me())).data.status == 'approved';
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // ---------- user profiles: private to the user (and admins)
+    match /users/{uid} {
+      allow read: if signedIn() && (me() == uid || isAdmin());
+      allow create: if signedIn() && me() == uid && request.resource.data.role in ['rider', 'driver'];
+      // users can't make themselves admin
+      allow update: if isAdmin() || (signedIn() && me() == uid && request.resource.data.role in ['rider', 'driver']);
+      allow delete: if isAdmin() || (signedIn() && me() == uid);
+    }
+
+    // ---------- public driver info (riders need name, car, plate, phone, location)
+    match /drivers/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && me() == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.ratingSum == 0 && request.resource.data.ratingCount == 0
+        && request.resource.data.online == false;
+      allow update: if isAdmin()
+        // the driver: can't approve themselves, touch ratings, or go online unless approved
+        || (signedIn() && me() == uid
+            && !changed().hasAny(['ratingSum', 'ratingCount'])
+            && (!changed().hasAny(['status']) || request.resource.data.status == 'pending')
+            && (request.resource.data.online != true || request.resource.data.status == 'approved'))
+        // a rider leaving a 1–5 star rating
+        || (signedIn() && me() != uid
+            && changed().hasOnly(['ratingSum', 'ratingCount'])
+            && request.resource.data.ratingCount == resource.data.ratingCount + 1
+            && request.resource.data.ratingSum >= resource.data.ratingSum + 1
+            && request.resource.data.ratingSum <= resource.data.ratingSum + 5);
+      allow delete: if isAdmin() || (signedIn() && me() == uid);
+    }
+
+    // ---------- private driver compliance (DA / BHSL numbers)
+    match /driverCompliance/{uid} {
+      allow read: if signedIn() && (me() == uid || isAdmin());
+      allow write: if signedIn() && (me() == uid || isAdmin());
+    }
+
+    // ---------- rides
+    match /rides/{id} {
+      function r() { return resource.data; }
+      function n() { return request.resource.data; }
+
+      allow read: if signedIn() && (
+        r().riderId == me() || r().driverId == me() || isAdmin()
+        || (r().status == 'requested' && isApprovedDriver()));
+
+      allow create: if signedIn()
+        && n().riderId == me() && n().status == 'requested' && n().driverId == null
+        && n().riderDone == false && n().driverDone == false
+        && n().fare is number && n().fare > 0;
+
+      allow update: if isAdmin()
+        // an approved driver accepting an open request
+        || (isApprovedDriver() && r().status == 'requested' && n().status == 'accepted' && n().driverId == me()
+            && changed().hasOnly(['status', 'driverId', 'driverName', 'driverPhone', 'driverCar', 'driverPayId', 'driverRating', 'acceptedAt']))
+        // the assigned driver progressing the trip
+        || (signedIn() && r().driverId == me() && n().driverId == me()
+            && !changed().hasAny(['riderId', 'fare', 'commissionPct', 'riderRating', 'riderDone']))
+        // the rider cancelling, rating or dismissing
+        || (signedIn() && r().riderId == me()
+            && changed().hasOnly(['status', 'cancelledBy', 'cancelledAt', 'cancelReason', 'riderRating', 'ratedAt', 'riderDone'])
+            && (n().status == r().status
+                || (n().status == 'cancelled' && r().status in ['requested', 'accepted', 'arrived'])));
+
+      allow delete: if false; // bookings are kept for TMR record-keeping
+    }
+
+    // ---------- settings
+    match /config/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
