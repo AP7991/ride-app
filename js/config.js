@@ -2,7 +2,7 @@
 //  APP SETTINGS — the only file you normally need to edit.
 // ============================================================
 export const CONFIG = {
-  appName: 'BrisRide',
+  appName: 'Chubra',
 
   // Paste your Firebase web config here (Firebase console → Project settings → Your apps → Web app).
   // While apiKey is empty the app runs in DEMO MODE: everything is stored on this device only,
@@ -21,7 +21,7 @@ export const CONFIG = {
   searchBbox: [152.3, -28.3, 153.6, -26.3], // minLon, minLat, maxLon, maxLat
 
   // Shown in the privacy policy and help screens.
-  businessName: 'BrisRide',
+  businessName: 'Chubra',
   supportEmail: 'support@example.com',
 
   // ASAP requests that nobody accepts are cancelled after this many minutes.

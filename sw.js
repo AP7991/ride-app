@@ -1,6 +1,6 @@
 // Service worker: network-first so new code on GitHub is picked up immediately,
 // with a cached copy as a fallback when the phone is offline.
-const CACHE = 'brisride-shell';
+const CACHE = 'chubra-shell';
 const SHELL = [
   './', 'index.html', 'privacy.html', 'css/styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/config.js', 'js/util.js', 'js/pricing.js', 'js/map.js', 'js/update.js',

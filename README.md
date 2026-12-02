@@ -1,4 +1,4 @@
-# BrisRide
+# Chubra
 
 An Uber-style ride-booking app (rider + driver + admin) built for a small Queensland booked-hire business.
 **Runs entirely on free services.** No build step: it's plain HTML/CSS/JS served by GitHub Pages and wrapped for the Play Store.
@@ -48,7 +48,7 @@ It starts in **DEMO MODE** (orange badge): data stays in that browser only. To t
    - *Personal* accounts must run a **closed test with 12+ testers for 14 days in a row** before going public.
    - *Organisation* accounts skip that but need a D-U-N-S number.
 2. **Make the Android package (free):** go to <https://www.pwabuilder.com> → enter your app URL → *Package for stores* → **Android**.
-   - Package ID: e.g. `com.brisride.app` · App name: BrisRide
+   - Package ID: e.g. `com.chubra.app` · App name: Chubra
    - Turn **Location delegation ON** (drivers and riders need GPS).
    - Download the zip. It contains the **`.aab`** to upload, a **signing key** (back it up somewhere safe — you can never update the listing without it) and an **`assetlinks.json`**.
 3. **Remove the browser bar (asset links):** create another public repo named exactly **`AP7991.github.io`**, add:

@@ -1,6 +1,6 @@
 # Notes for Claude
 
-This is BrisRide, an Uber-style booked-hire app for a solo Brisbane operator (rider, driver, admin modes).
+This is Chubra (formerly BrisRide), an Uber-style booked-hire app for a solo Brisbane operator (rider, driver, admin modes).
 Plain static web app on GitHub Pages, wrapped as an Android TWA for Google Play. **No build step, no npm at runtime.**
 
 ## Golden rules
@@ -14,6 +14,8 @@ Plain static web app on GitHub Pages, wrapped as an Android TWA for Google Play.
 4. Firestore writes are limited (20k/day free). Don't add frequent writes; driver GPS is already throttled in `startTracking()`.
 5. Escape all user text with `esc()` before putting it in HTML.
 6. Don't change the app name/icon/manifest `id` casually — those require a new Play Store package.
+7. Brand: never reference Uber in names, taglines or styling. Colours: royal blue `#1A3D8F` (primary), sunflower `#FFC53D` (accent),
+   sky `#3FA9F5` (secondary), emerald `#10B981` (pickup/online). No black primary buttons (Uber's look).
 
 ## Structure
 - `js/app.js` — state `S`, `reconcile()` sets up live subscriptions per mode, `render()` draws the bottom sheet.

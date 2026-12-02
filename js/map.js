@@ -51,7 +51,7 @@ export function clearMarkersWithPrefix(prefix) {
 export function setRoute(coords) {
   if (!map) return;
   clearRoute();
-  if (coords?.length > 1) routeLine = L.polyline(coords, { color: '#111', weight: 5, opacity: 0.85 }).addTo(map);
+  if (coords?.length > 1) routeLine = L.polyline(coords, { color: '#1A3D8F', weight: 5, opacity: 0.9 }).addTo(map);
 }
 export function clearRoute() {
   if (routeLine) { routeLine.remove(); routeLine = null; }
