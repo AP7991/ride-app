@@ -6,6 +6,7 @@ const SHELL = [
   'js/app.js', 'js/config.js', 'js/util.js', 'js/pricing.js', 'js/map.js', 'js/update.js',
   'js/data.js', 'js/backend-demo.js', 'js/backend-firebase.js',
   'vendor/firebase.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
+  'vendor/maplibre/maplibre-gl.js', 'vendor/maplibre/maplibre-gl.css', 'vendor/maplibre/leaflet-maplibre-gl.js',
   'icons/icon-192.png', 'icons/icon-512.png',
 ];
 

@@ -21,12 +21,14 @@ async def fakes(route):
         await route.fulfill(json={"routes":[{"distance":15200,"duration":1260,"geometry":{"coordinates":[[153.0251,-27.4698],[153.05,-27.44],[153.118,-27.3842]]}}]})
     elif 'tile.openstreetmap.org' in u:
         await route.fulfill(status=204)
+    elif 'openfreemap.org' in u:
+        await route.fulfill(status=503)  # sandbox can't reach it: exercises the fallback map
     else:
         await route.continue_()
 
 async def newpage(ctx, name):
     p=await ctx.new_page()
-    p.on('console', lambda m: errors.append(f'[{name}] {m.type}: {m.text}') if m.type in ('error',) else None)
+    p.on('console', lambda m: errors.append(f'[{name}] {m.type}: {m.text}') if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     p.on('pageerror', lambda e: errors.append(f'[{name}] PAGEERROR {e}'))
     await p.route('**/*', fakes)
     await p.goto(BASE); 

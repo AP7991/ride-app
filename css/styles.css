@@ -79,7 +79,8 @@ a { color: var(--fg); }
 .mk-me { background: var(--sky); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 6px rgba(63,169,245,.28); }
 .mk-pickup { background: var(--green); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .mk-dropoff { background: var(--brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-.mk-car { font-size: 22px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.mk-car { filter: drop-shadow(0 2px 3px rgba(20,33,61,.35)); }
+#map { background: #F4F6FA; }
 .mk-req { color: var(--sun); font-size: 26px; text-shadow: 0 0 3px var(--brand-dark); }
 
 /* bottom sheet */
